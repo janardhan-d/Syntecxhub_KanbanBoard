@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div>
+        <h1>🚀 Kanban Board</h1>
+        <p id="subtitle">Organize tasks efficiently with drag & drop.</p>
+      </div>
+      <button id="themeToggle" type="button">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="board">
+      <section class="column" id="todo">
+        <div class="column-header">
+          <h2>📝 To-Do</h2>
+          <button type="button" class="add-task-btn" data-column="todo">+ Add</button>
+        </div>
+        <div class="task-container" data-column="todo"></div>
+      </section>
+      <section class="column" id="doing">
+        <div class="column-header">
+          <h2>⚡ Doing</h2>
+          <button type="button" class="add-task-btn" data-column="doing">+ Add</button>
+        </div>
+        <div class="task-container" data-column="doing"></div>
+      </section>
+      <section class="column" id="done">
+        <div class="column-header">
+          <h2>✅ Done</h2>
+          <button type="button" class="add-task-btn" data-column="done">+ Add</button>
+        </div>
+        <div class="task-container" data-column="done"></div>
+      </section>
+    </div>
+
+    <div class="progress">
+      <div class="progress-label">
+        <span>Completion</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="taskModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" type="button" aria-label="Close dialog">&times;</button>
+      <h2 id="modalTitle">Add New Task</h2>
+
+      <label for="taskInput">Task title</label>
+      <input id="taskInput" type="text" placeholder="Enter task title" />
+
+      <label for="prioritySelect">Priority</label>
+      <select id="prioritySelect">
+        <option value="high">High priority</option>
+        <option value="medium" selected>Medium priority</option>
+        <option value="low">Low priority</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="saveTaskBtn" type="button">Save Task</button>
+        <button id="cancelTaskBtn" type="button" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Janardhan Devarala | Syntecxhub Internship Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+  
